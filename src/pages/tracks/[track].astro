@@ -1,0 +1,285 @@
+---
+// One page per live track at /tracks/<track-slug>/: the track's preview video
+// when it has one, what the track covers, and every lesson grouped the way the
+// sidebar groups it, with a button to start lesson 1.
+//
+// Data: the TRACKS manifest (title, number, level, first lesson), the sidebar
+// tree (sections and lesson order, via trackOutline), each lesson's frontmatter
+// (title and description) and trackMetrics (counts and narrated time measured
+// from disk). Nothing here is typed by hand except the per-video copy in
+// src/data/track-videos.mjs.
+//
+// Routing: a track slug is never a theme key, so this never collides with
+// /tracks/[theme]/. Tracks with their own hand-written page (static routes, which
+// Astro prefers anyway) are left out here so the build has one owner per URL.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { TRACKS } from '../../data/tracks';
+import type { Track } from '../../data/tracks';
+import { trackMetrics } from '../../data/curriculum-metrics';
+import { trackOutline } from '../../lib/track-outline';
+import {
+	TRACK_VIDEOS,
+	VIDEO_BASE,
+	INDEXED_TRACK_PAGES,
+	HAND_WRITTEN_TRACK_PAGES,
+} from '../../data/track-videos.mjs';
+
+export function getStaticPaths() {
+	return TRACKS.filter(
+		(t) => t.status === 'live' && t.href && !HAND_WRITTEN_TRACK_PAGES.has(t.slug),
+	).map((t) => ({ params: { track: t.slug }, props: { track: t } }));
+}
+
+const { track } = Astro.props as { track: Track };
+const metrics = trackMetrics(track.slug);
+const sections = trackOutline(track.id, track.slug);
+const video = TRACK_VIDEOS[track.slug as keyof typeof TRACK_VIDEOS];
+const indexed = INDEXED_TRACK_PAGES.has(track.slug);
+
+// Lesson titles and descriptions from each lesson's own frontmatter.
+const docs = await getCollection('docs');
+const lessonData = new Map<string, { title: string; description: string }>();
+const hasBrief = new Set<string>();
+for (const entry of docs) {
+	const m = entry.id.match(/^lessons\/([^/]+)\/([^/]+)\/(lesson|brief)$/);
+	if (!m || m[1] !== track.slug) continue;
+	if (m[3] === 'brief') {
+		hasBrief.add(m[2]);
+		continue;
+	}
+	const data = entry.data as { title: string; description?: string };
+	lessonData.set(m[2], { title: data.title, description: data.description ?? '' });
+}
+// A lesson starts at its brief (the sidebar order is Brief, Lesson, Practice), so
+// every link on this page opens the brief and the reader moves on with Next.
+const lessonUrl = (slug: string) => {
+	if (!hasBrief.has(slug)) {
+		throw new Error(`[tracks/${track.slug}] ${slug} has no brief to start from.`);
+	}
+	return `/lessons/${track.slug}/${slug}/brief/`;
+};
+const listed = sections.reduce((n, s) => n + s.lessons.length, 0);
+if (listed !== metrics.lessons) {
+	throw new Error(
+		`[tracks/${track.slug}] the sidebar lists ${listed} lessons, but ${metrics.lessons} are on disk.`,
+	);
+}
+const firstLesson = sections[0]?.lessons[0];
+const startHref = firstLesson ? lessonUrl(firstLesson.slug) : track.href;
+const phased = sections.filter((s) => s.title).length;
+const sectionWord = sections.every((s) => /^Phase \d+$/.test(s.kicker)) ? 'phase' : 'section';
+
+const videoSrc = video
+	? import.meta.env.DEV
+		? `/videos-local/${video.file}`
+		: `${VIDEO_BASE}${video.file}`
+	: '';
+const videoLength = video
+	? `${Math.floor(video.seconds / 60)}:${String(video.seconds % 60).padStart(2, '0')}`
+	: '';
+const narrated = metrics.seconds > 0 ? `${metrics.hoursLabel} narrated` : '';
+const lessonWord = metrics.lessons === 1 ? 'lesson' : 'lessons';
+const description = video ? video.intro : `${track.blurb} A free Clawdemy track.`;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: track.title,
+		description,
+		template: 'splash',
+		tableOfContents: false,
+		head: indexed ? [] : [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } }],
+	}}
+>
+	<p class="trk-kicker">Track {track.id} · {track.level}</p>
+
+	<p class="trk-intro">{video ? video.intro : track.blurb}</p>
+
+	<p class="trk-facts">
+		<span>{metrics.lessons} {lessonWord}</span>
+		{narrated && <span>{narrated}</span>}
+		<span>Free, no account needed</span>
+	</p>
+
+	{video && (
+		<figure class="trk-video">
+			<video
+				controls
+				playsinline
+				preload="metadata"
+				poster={video.poster}
+				aria-label={`${track.title} in ${videoLength}: a short video about this track`}
+			>
+				<source src={videoSrc} type="video/mp4" />
+				<track kind="captions" srclang="en" label="English" src={video.captions} />
+				<a href={videoSrc}>Download the video</a>
+			</video>
+			<figcaption>{track.title} in {videoLength}. Captions are in the player menu.</figcaption>
+		</figure>
+	)}
+
+	<p class="trk-start">
+		<a href={startHref} class="trk-start__cta">Start lesson 1</a>
+	</p>
+
+	<h2>{phased > 1 ? `The ${sections.length} ${sectionWord}s, lesson by lesson` : 'The lessons, in order'}</h2>
+
+	{sections.map((section) => (
+		<section class="trk-section">
+			{section.title && (
+				<h3 class="trk-section__title">
+					{section.kicker && <span class="trk-section__kicker">{section.kicker}</span>}
+					{section.title}
+				</h3>
+			)}
+			<ol class="trk-lessons">
+				{section.lessons.map((l) => {
+					const d = lessonData.get(l.slug);
+					return (
+						<li>
+							<a href={lessonUrl(l.slug)} class="trk-lesson">
+								<span class="trk-lesson__title">{d?.title ?? l.label}</span>
+								{d?.description && <span class="trk-lesson__desc">{d.description}</span>}
+							</a>
+						</li>
+					);
+				})}
+			</ol>
+		</section>
+	))}
+
+	<p class="trk-start">
+		<a href={startHref} class="trk-start__cta">Start lesson 1</a>
+	</p>
+
+	<p class="trk-back">
+		<a href="/tracks/">&larr; Browse all tracks</a>
+	</p>
+</StarlightPage>
+
+<style>
+	.trk-kicker {
+		margin: 0;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--clawdemy-blue);
+	}
+	.trk-intro {
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: var(--sl-color-gray-1, #334155);
+		max-width: 46rem;
+	}
+	.trk-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.2rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2, #475569);
+	}
+	.trk-video {
+		margin: 1.5rem 0 0;
+		max-width: 52rem;
+	}
+	.trk-video video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: 12px;
+		background: #122438;
+		box-shadow: 0 10px 30px rgba(18, 36, 56, 0.18);
+	}
+	.trk-video figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-3, #64748b);
+	}
+	.trk-start {
+		margin-top: 1.5rem;
+	}
+	.trk-start__cta {
+		display: inline-block;
+		padding: 0.7rem 1.4rem;
+		border-radius: 999px;
+		background: var(--clawdemy-blue);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.trk-start__cta:hover {
+		filter: brightness(1.06);
+	}
+	.trk-start__cta:focus-visible {
+		outline: 2px solid var(--clawdemy-blue);
+		outline-offset: 3px;
+	}
+	.trk-section {
+		margin-top: 1.6rem;
+	}
+	.trk-section__title {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		font-size: 1.2rem;
+	}
+	.trk-section__kicker {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--clawdemy-blue);
+	}
+	.trk-lessons {
+		list-style: none;
+		padding: 0;
+		margin: 0.75rem 0 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.trk-lesson {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding: 0.8rem 1rem;
+		border: 1px solid var(--sl-color-gray-5, #e2e8f0);
+		border-radius: 10px;
+		background: var(--sl-color-bg, #fff);
+		text-decoration: none;
+		color: inherit;
+		transition: box-shadow 0.16s ease, border-color 0.16s ease;
+	}
+	.trk-lesson:hover {
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+		border-color: var(--clawdemy-blue);
+	}
+	.trk-lesson:focus-visible {
+		outline: 2px solid var(--clawdemy-blue);
+		outline-offset: 2px;
+	}
+	.trk-lesson__title {
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.trk-lesson__desc {
+		font-size: 0.9rem;
+		line-height: 1.45;
+		color: var(--sl-color-gray-2, #475569);
+	}
+	.trk-back {
+		margin-top: 1.75rem;
+		font-weight: 600;
+	}
+	.trk-back a {
+		text-decoration: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.trk-lesson {
+			transition: none;
+		}
+	}
+</style>

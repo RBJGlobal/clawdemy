@@ -13,7 +13,7 @@
 //
 // Mobile-first: stacks vertically on narrow screens. No JS required.
 //
-import { TRACKS, THEMES } from '../data/tracks';
+import { TRACKS, THEMES, trackPageHref } from '../data/tracks';
 
 const ordered = [...TRACKS].sort((a, b) => a.id - b.id);
 ---
@@ -21,8 +21,8 @@ const ordered = [...TRACKS].sort((a, b) => a.id - b.id);
 <section class="track-list-by-number not-content" aria-labelledby="all-tracks-by-number">
 	<h2 id="all-tracks-by-number" class="track-list-by-number__title">All tracks at a glance</h2>
 	<p class="track-list-by-number__lede">
-		The full catalog, in track-number order. Tap any live track to start its first
-		lesson. Themed groupings are below for users who prefer a guided path.
+		The full catalog, in track-number order. Tap any live track to see what it covers
+		and every lesson in it. Themed groupings are below for users who prefer a guided path.
 	</p>
 	<ol class="track-list-by-number__list" role="list">
 		{ordered.map((t) => {
@@ -52,7 +52,7 @@ const ordered = [...TRACKS].sort((a, b) => a.id - b.id);
 			return (
 				<li class="track-list-by-number__item cw-themed" style={`--accent-base: ${theme.accent}`}>
 					{isLive ? (
-						<a class="track-list-by-number__link" href={t.href}>
+						<a class="track-list-by-number__link" href={trackPageHref(t)}>
 							{content}
 						</a>
 					) : (

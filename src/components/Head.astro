@@ -156,8 +156,9 @@ const lessonStructuredData = isLesson
 // CollectionPage + ItemList JSON-LD for the /tracks/ catalog (site-wide GEO win, GSD
 // surface, lead-nodded 2026-06-30). Enumerates the live tracks from the single-source
 // TRACKS manifest so search + AI engines see the catalog as one structured list. Each
-// item points at the track's entry URL (its first lesson; per-track hubs do not exist
-// yet). Scoped to the catalog root only.
+// item still points at the track's first lesson: most track pages are noindex until
+// they carry editorial copy, so the list keeps to indexed URLs. Scoped to the catalog
+// root only.
 const isTracksIndex = Astro.url.pathname === '/tracks/' || Astro.url.pathname === '/tracks';
 const tracksUrl = new URL('/tracks/', Astro.site).toString();
 const tracksCollectionData = isTracksIndex

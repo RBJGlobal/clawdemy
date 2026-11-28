@@ -90,6 +90,10 @@ const LESSONS = [
 
 const lessonUrl = (slug: string) =>
 	`/lessons/engineering-agentic-systems/${slug}/lesson/`;
+// Links for readers open each lesson's brief, the first page of a lesson; the
+// structured data above keeps pointing at the lesson page itself.
+const briefUrl = (slug: string) =>
+	`/lessons/engineering-agentic-systems/${slug}/brief/`;
 
 const pageUrl = new URL('/tracks/engineering-agentic-systems/', Astro.site).toString();
 
@@ -221,7 +225,7 @@ const breadcrumbSchema = {
 	<ol class="hub-lessons">
 		{LESSONS.map((l, i) => (
 			<li class="hub-lesson">
-				<a href={lessonUrl(l.slug)} class="hub-lesson__link">
+				<a href={briefUrl(l.slug)} class="hub-lesson__link">
 					<span class="hub-lesson__num" aria-hidden="true">{i + 1}</span>
 					<span class="hub-lesson__body">
 						<span class="hub-lesson__title">{l.title}</span>
@@ -243,7 +247,7 @@ const breadcrumbSchema = {
 	</p>
 
 	<p class="hub-start">
-		<a href={lessonUrl(LESSONS[0].slug)} class="hub-start__cta">
+		<a href={briefUrl(LESSONS[0].slug)} class="hub-start__cta">
 			Start with lesson 1
 		</a>
 	</p>

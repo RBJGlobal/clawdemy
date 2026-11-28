@@ -19,7 +19,11 @@ test('opening a late track from the catalog brings its sidebar entry into view',
 		.locator('.v2-wall .wt:not(.is-planned) a.wt-in', { hasText: /Track 20\b/i })
 		.getAttribute('href');
 	expect(href).toBeTruthy();
+	// The tile opens the track page; its start button opens lesson 1.
 	await page.goto(href!);
+	const start = await page.locator('a.trk-start__cta').first().getAttribute('href');
+	expect(start).toMatch(/^\/lessons\//);
+	await page.goto(start!);
 
 	const r = await page.evaluate(() => {
 		const pane = document.getElementById('starlight__sidebar')!;

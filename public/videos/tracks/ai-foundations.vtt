@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:08.813
+This is Clawdemy: free AI lessons for everyone, in plain language. More than 300 of them, no account needed.
+
+2
+00:00:09.313 --> 00:00:12.378
+How does an AI chatbot actually come up with its answers?
+
+3
+00:00:13.128 --> 00:00:18.979
+Today, Track 5: AI Foundations. Seven phases on what happens inside an AI model.
+
+4
+00:00:19.729 --> 00:00:28.831
+Phase one: how models read text. Your words become small pieces called tokens, and each one becomes a point on a map of meaning.
+
+5
+00:00:29.581 --> 00:00:35.386
+Phase two: how models think. Attention works out which words belong together.
+
+6
+00:00:36.136 --> 00:00:43.892
+Phase three: how models are trained at scale, by predicting the next word, again and again, across a huge amount of text.
+
+7
+00:00:44.642 --> 00:00:48.961
+Phase four: how models learn to be helpful, from people's feedback.
+
+8
+00:00:49.711 --> 00:00:56.398
+Phase five: how we steer models as they answer, from how each next word is picked to how you write a prompt.
+
+9
+00:00:57.148 --> 00:01:00.956
+Phase six: how models reason, look things up, and use tools.
+
+10
+00:01:01.706 --> 00:01:05.236
+Phase seven: how we judge models, and where to be careful.
+
+11
+00:01:05.986 --> 00:01:11.094
+Every lesson can be read or listened to, with questions and flashcards to check yourself.
+
+12
+00:01:11.844 --> 00:01:16.395
+By the end, you can explain how an AI chatbot turns a question into an answer.
+
+13
+00:01:17.145 --> 00:01:21.278
+Start Track 5, AI Foundations, free at clawdemy.org.
+

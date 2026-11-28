@@ -24,17 +24,17 @@ test('AI Foundations track page: video, seven phases, every lesson, start button
 	const kickers = await page.locator('.trk-section__kicker').allTextContents();
 	expect(kickers).toEqual(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Phase 5', 'Phase 6', 'Phase 7']);
 
-	// Every lesson link is a lesson page of this track, none twice, and the first opens.
+	// Every lesson link opens a lesson's brief (its first page) in this track, none twice, and the last opens.
 	const hrefs = await page.locator('a.trk-lesson').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
 	expect(hrefs.length).toBeGreaterThan(30);
 	expect(new Set(hrefs).size).toBe(hrefs.length);
-	for (const h of hrefs) expect(h).toMatch(/^\/lessons\/ai-foundations\/[a-z0-9-]+\/lesson\/$/);
+	for (const h of hrefs) expect(h).toMatch(/^\/lessons\/ai-foundations\/[a-z0-9-]+\/brief\/$/);
 	expect(hrefs.some((h) => h!.includes('coming-soon'))).toBe(false);
 	const facts = await page.locator('.trk-facts').textContent();
 	expect(facts).toContain(`${hrefs.length} lessons`);
 
 	const start = page.locator('a.trk-start__cta').first();
-	await expect(start).toHaveAttribute('href', '/lessons/ai-foundations/how-ai-reads-tokens/lesson/');
+	await expect(start).toHaveAttribute('href', '/lessons/ai-foundations/how-ai-reads-tokens/brief/');
 	expect((await request.get(hrefs[hrefs.length - 1]!)).status()).toBe(200);
 
 	// It has editorial copy and a video, so it is indexed.

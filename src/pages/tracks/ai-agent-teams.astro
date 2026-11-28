@@ -87,6 +87,10 @@ const LESSONS = [
 
 const lessonUrl = (slug: string) =>
 	`/lessons/ai-agent-teams/${slug}/lesson/`;
+// Links for readers open each lesson's brief, the first page of a lesson; the
+// structured data above keeps pointing at the lesson page itself.
+const briefUrl = (slug: string) =>
+	`/lessons/ai-agent-teams/${slug}/brief/`;
 
 // --- Course JSON-LD ------------------------------------------------------
 // PENDING: coordinated with the Global Sites Developer (schema authority) on
@@ -212,7 +216,7 @@ const courseSchema = {
 	<ol class="hub-lessons">
 		{LESSONS.map((l, i) => (
 			<li class="hub-lesson">
-				<a href={lessonUrl(l.slug)} class="hub-lesson__link">
+				<a href={briefUrl(l.slug)} class="hub-lesson__link">
 					<span class="hub-lesson__num" aria-hidden="true">{i + 1}</span>
 					<span class="hub-lesson__body">
 						<span class="hub-lesson__title">{l.title}</span>
@@ -242,7 +246,7 @@ const courseSchema = {
 	</p>
 
 	<p class="hub-start">
-		<a href={lessonUrl(LESSONS[0].slug)} class="hub-start__cta">
+		<a href={briefUrl(LESSONS[0].slug)} class="hub-start__cta">
 			Start with lesson 1
 		</a>
 	</p>

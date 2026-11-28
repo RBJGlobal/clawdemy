@@ -40,14 +40,25 @@ const indexed = INDEXED_TRACK_PAGES.has(track.slug);
 // Lesson titles and descriptions from each lesson's own frontmatter.
 const docs = await getCollection('docs');
 const lessonData = new Map<string, { title: string; description: string }>();
+const hasBrief = new Set<string>();
 for (const entry of docs) {
-	const m = entry.id.match(/^lessons\/([^/]+)\/([^/]+)\/lesson$/);
-	if (m && m[1] === track.slug) {
-		const data = entry.data as { title: string; description?: string };
-		lessonData.set(m[2], { title: data.title, description: data.description ?? '' });
+	const m = entry.id.match(/^lessons\/([^/]+)\/([^/]+)\/(lesson|brief)$/);
+	if (!m || m[1] !== track.slug) continue;
+	if (m[3] === 'brief') {
+		hasBrief.add(m[2]);
+		continue;
 	}
+	const data = entry.data as { title: string; description?: string };
+	lessonData.set(m[2], { title: data.title, description: data.description ?? '' });
 }
-const lessonUrl = (slug: string) => `/lessons/${track.slug}/${slug}/lesson/`;
+// A lesson starts at its brief (the sidebar order is Brief, Lesson, Practice), so
+// every link on this page opens the brief and the reader moves on with Next.
+const lessonUrl = (slug: string) => {
+	if (!hasBrief.has(slug)) {
+		throw new Error(`[tracks/${track.slug}] ${slug} has no brief to start from.`);
+	}
+	return `/lessons/${track.slug}/${slug}/brief/`;
+};
 const listed = sections.reduce((n, s) => n + s.lessons.length, 0);
 if (listed !== metrics.lessons) {
 	throw new Error(

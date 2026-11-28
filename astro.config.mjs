@@ -7,6 +7,19 @@ import rehypeExternalLinks from 'rehype-external-links';
 import remarkGfm from 'remark-gfm';
 import { execSync } from 'node:child_process';
 import { SIDEBAR } from './src/data/sidebar.mjs';
+import { INDEXED_TRACK_PAGES, HAND_WRITTEN_TRACK_PAGES } from './src/data/track-videos.mjs';
+
+// Track pages without editorial copy yet are noindex (see src/data/track-videos.mjs),
+// so they stay out of the sitemap too. Theme pages (/tracks/<theme>/) are not track
+// slugs and are unaffected; the hand-written hubs are not generated from this list.
+const TRACK_PAGE = /\/tracks\/([a-z0-9-]+)\/?$/;
+// Mirrors ThemeKey in src/data/tracks.ts (a .ts module this config cannot import).
+const THEME_KEYS = new Set(['foundations', 'nn-dl', 'transformers', 'production', 'specialized', 'product']);
+function isUnindexedTrackPage(page) {
+	const m = new URL(page).pathname.match(TRACK_PAGE);
+	if (!m || THEME_KEYS.has(m[1]) || HAND_WRITTEN_TRACK_PAGES.has(m[1])) return false;
+	return !INDEXED_TRACK_PAGES.has(m[1]);
+}
 
 // Sitemap lastmod, per page, from the content's real last-commit date.
 //
@@ -162,7 +175,8 @@ export default defineConfig({
 					!/\/(summary|practice|references)\/?$/.test(page) &&
 					!page.includes('/lessons/ai-foundations/coming-soon/') &&
 					!page.includes('/legal/') &&
-					!page.includes('/trust/'),
+					!page.includes('/trust/') &&
+					!isUnindexedTrackPage(page),
 			// lastmod per lesson artifact, from its source file's last commit.
 			// Pages we cannot date (hubs, legal) get no lastmod rather than a
 			// guess. See buildContentModifiedMap above for why never build time.

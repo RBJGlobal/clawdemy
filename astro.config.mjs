@@ -15,6 +15,7 @@ import { INDEXED_TRACK_PAGES, HAND_WRITTEN_TRACK_PAGES } from './src/data/track-
 const TRACK_PAGE = /\/tracks\/([a-z0-9-]+)\/?$/;
 // Mirrors ThemeKey in src/data/tracks.ts (a .ts module this config cannot import).
 const THEME_KEYS = new Set(['foundations', 'nn-dl', 'transformers', 'production', 'specialized', 'product']);
+/** @param {string} page absolute page URL from the sitemap */
 function isUnindexedTrackPage(page) {
 	const m = new URL(page).pathname.match(TRACK_PAGE);
 	if (!m || THEME_KEYS.has(m[1]) || HAND_WRITTEN_TRACK_PAGES.has(m[1])) return false;

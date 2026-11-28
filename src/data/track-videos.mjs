@@ -36,6 +36,14 @@ export const TRACK_VIDEOS = {
 		intro:
 			'How does an AI chatbot actually come up with its answers? This track explains it in plain language, one idea at a time: how a model reads text, how it works out which words belong together, how it is trained, how it learns to be helpful, how it is steered while it answers, how it reasons and uses tools, and how we judge it and where to be careful.',
 	},
+	'visual-math-linear-algebra': {
+		file: 'visual-math-linear-algebra-preview-v1.mp4',
+		poster: '/videos/tracks/visual-math-linear-algebra-poster.jpg',
+		captions: '/videos/tracks/visual-math-linear-algebra.vtt',
+		seconds: 70,
+		intro:
+			'How can a matrix turn a square into a slanted shape? This track answers it with pictures instead of formulas: what a vector is, how a matrix moves the whole plane, what the determinant and the dot product measure, and why some vectors, the eigenvectors, stay on their own line.',
+	},
 };
 
 /** Track pages that are indexed and listed in the sitemap: the ones with editorial copy. */

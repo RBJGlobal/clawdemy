@@ -15,7 +15,7 @@
 //   - id / title              -> master track inventory (2026-05-18)
 //   - slug / href / lessons   -> live content under src/content/docs/lessons/
 //                                (href = each track's first lesson, taken from
-//                                the hand-built sidebar in astro.config.mjs;
+//                                the hand-built sidebar in src/data/sidebar.mjs;
 //                                lessons = actual lesson.mdx count)
 //   - blurb / level / theme   -> editorial (advisor defaults; founder-lockable)
 //

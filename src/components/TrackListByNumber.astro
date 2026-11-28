@@ -13,7 +13,7 @@
 //
 // Mobile-first: stacks vertically on narrow screens. No JS required.
 //
-import { TRACKS, THEMES } from '../data/tracks';
+import { TRACKS, THEMES, trackPageHref } from '../data/tracks';
 
 const ordered = [...TRACKS].sort((a, b) => a.id - b.id);
 ---
@@ -52,7 +52,7 @@ const ordered = [...TRACKS].sort((a, b) => a.id - b.id);
 			return (
 				<li class="track-list-by-number__item cw-themed" style={`--accent-base: ${theme.accent}`}>
 					{isLive ? (
-						<a class="track-list-by-number__link" href={t.href}>
+						<a class="track-list-by-number__link" href={trackPageHref(t)}>
 							{content}
 						</a>
 					) : (

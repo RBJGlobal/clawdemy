@@ -58,3 +58,25 @@ test('theme pages and hand-written track hubs still have their own pages', async
 		await expect(page.locator('.trk-lessons')).toHaveCount(0);
 	}
 });
+
+test('every track in the sidebar opens with a link to its track page, and each one loads', async ({ page, request }) => {
+	await page.goto('/lessons/ai-foundations/how-ai-reads-tokens/lesson/');
+	const overview = page.locator('nav.sidebar a', { hasText: 'Track overview' });
+	const hrefs = await overview.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+	expect(hrefs.length).toBeGreaterThan(20);
+	expect(hrefs).toContain('/tracks/ai-foundations/');
+	expect(new Set(hrefs).size).toBe(hrefs.length);
+	for (const h of hrefs) {
+		expect(h).toMatch(/^\/tracks\/[a-z0-9-]+\/$/);
+		expect((await request.get(h!)).status()).toBe(200);
+	}
+});
+
+test('track cards on the All Tracks page and the homepage open the track page', async ({ page }) => {
+	await page.goto('/tracks/');
+	await expect(page.locator('a.track-list-by-number__link[href="/tracks/ai-foundations/"]')).toHaveCount(1);
+	await expect(page.locator('a.track-list-by-number__link[href^="/lessons/"]')).toHaveCount(0);
+	await page.goto('/');
+	await expect(page.locator('a.wt-in[href="/tracks/ai-foundations/"]')).toHaveCount(1);
+	await expect(page.locator('a.wt-in[href^="/lessons/"]')).toHaveCount(0);
+});

@@ -41,7 +41,8 @@ test('sidebar contains the Track 1 group with all six artifact entries', async (
 
 test('prev/next chain through artifact sequence', async ({ page }) => {
 	const sequence = [
-		{ path: `${LESSON_BASE}/brief/`, prev: '/tracks/', next: `${LESSON_BASE}/lesson/` },
+		// The first lesson's previous page is its track's overview, the first sidebar item of the track.
+		{ path: `${LESSON_BASE}/brief/`, prev: '/tracks/getting-started/', next: `${LESSON_BASE}/lesson/` },
 		{ path: `${LESSON_BASE}/lesson/`, prev: `${LESSON_BASE}/brief/`, next: `${LESSON_BASE}/practice/` },
 		{
 			path: `${LESSON_BASE}/practice/`,

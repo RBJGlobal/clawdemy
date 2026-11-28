@@ -4297,5 +4297,12 @@ export const SIDEBAR = (() => {
 					const __tracks = __groups
 						.filter((g) => /^Track \d+/.test(g.label))
 						.sort((a, b) => parseInt(a.label.match(/Track (\d+)/)?.[1] ?? '0', 10) - parseInt(b.label.match(/Track (\d+)/)?.[1] ?? '0', 10));
+					// Each track opens with a link to its own page at /tracks/<track>/
+					// (overview, preview video, every lesson). The track slug is read from
+					// the group's lessons, so a group with no lessons yet gets no link.
+					for (const g of __tracks) {
+						const slug = JSON.stringify(g.items).match(/"lessons\/([^/"]+)\//)?.[1];
+						if (slug) g.items.unshift({ label: 'Track overview', link: `/tracks/${slug}/` });
+					}
 					return [...__top, ...__tracks];
 				})();

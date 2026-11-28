@@ -52,7 +52,7 @@ export interface Track {
 	lessons: number;
 	/** 'live' = clickable; 'planned' = not yet built (no href). */
 	status: TrackStatus;
-	/** Entry URL (first lesson). Empty string while planned. */
+	/** First lesson URL. Empty string while planned. Cards link to trackPageHref instead. */
 	href: string;
 	/** Curated "Start here" featured rail membership (plan §7). */
 	startHere?: boolean;
@@ -488,3 +488,12 @@ export function startHereTracks(): Track[] {
  * this module is the manifest, and it deliberately holds no derived numbers,
  * which is also why curriculum-metrics imports it and not the reverse.
  */
+
+/**
+ * The track's own page at /tracks/<slug>/: overview, preview video when there is
+ * one, every lesson, and a button to start lesson 1. Every live track has one
+ * (src/pages/tracks/[track].astro, or a hand-written page). Empty while planned.
+ */
+export function trackPageHref(t: Pick<Track, 'status' | 'href' | 'slug'>): string {
+	return t.status === 'live' && t.href ? `/tracks/${t.slug}/` : '';
+}

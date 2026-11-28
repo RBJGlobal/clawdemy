@@ -11,7 +11,7 @@
 // public/videos/tracks/, because a cross-origin caption track needs CORS and the
 // bucket allows only the production origin.
 //
-// The object key carries a version (-v6), so a re-cut gets a new key instead of
+// The object key carries a version (-v7), so a re-cut gets a new key instead of
 // fighting the CDN cache. During `astro dev` the page plays a local copy from
 // public/videos-local/ (gitignored), so a preview never needs the upload.
 
@@ -29,7 +29,7 @@ export const VIDEO_BASE = 'https://audio.clawdemy.org/videos/tracks/';
 /** @type {Record<string, TrackVideo>} */
 export const TRACK_VIDEOS = {
 	'ai-foundations': {
-		file: 'ai-foundations-preview-v6.mp4',
+		file: 'ai-foundations-preview-v7.mp4',
 		poster: '/videos/tracks/ai-foundations-poster.jpg',
 		captions: '/videos/tracks/ai-foundations.vtt',
 		seconds: 83,

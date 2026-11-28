@@ -1,0 +1,45 @@
+// Track preview videos and the track pages that show them.
+//
+// Plain JavaScript so astro.config.mjs can read it too: track pages without a
+// video carry no editorial copy yet, so they are noindex and stay out of the
+// sitemap, and the sitemap filter needs this list.
+//
+// Videos are self-hosted. The mp4 lives in the public R2 bucket behind
+// audio.clawdemy.org (already allowed by media-src in public/_headers) and plays
+// in a plain <video> element, so no third-party player, script or cookie loads.
+// Captions (WebVTT) and the poster image ship with the site under
+// public/videos/tracks/, because a cross-origin caption track needs CORS and the
+// bucket allows only the production origin.
+//
+// The object key carries a version (-v7), so a re-cut gets a new key instead of
+// fighting the CDN cache. During `astro dev` the page plays a local copy from
+// public/videos-local/ (gitignored), so a preview never needs the upload.
+
+export const VIDEO_BASE = 'https://audio.clawdemy.org/videos/tracks/';
+
+/**
+ * @typedef {object} TrackVideo
+ * @property {string} file      mp4 object name in the bucket (and in public/videos-local/ for dev)
+ * @property {string} poster    path of the poster image under public/
+ * @property {string} captions  path of the WebVTT captions under public/
+ * @property {number} seconds   running time, for the label under the player
+ * @property {string} intro     one paragraph of editorial copy shown under the title
+ */
+
+/** @type {Record<string, TrackVideo>} */
+export const TRACK_VIDEOS = {
+	'ai-foundations': {
+		file: 'ai-foundations-preview-v7.mp4',
+		poster: '/videos/tracks/ai-foundations-poster.jpg',
+		captions: '/videos/tracks/ai-foundations.vtt',
+		seconds: 83,
+		intro:
+			'How does an AI chatbot actually come up with its answers? This track explains it in plain language, one idea at a time: how a model reads text, how it works out which words belong together, how it is trained, how it learns to be helpful, how it is steered while it answers, how it reasons and uses tools, and how we judge it and where to be careful.',
+	},
+};
+
+/** Track pages that are indexed and listed in the sitemap: the ones with editorial copy. */
+export const INDEXED_TRACK_PAGES = new Set(Object.keys(TRACK_VIDEOS));
+
+/** Tracks that keep their own hand-written page under src/pages/tracks/. */
+export const HAND_WRITTEN_TRACK_PAGES = new Set(['ai-agent-teams', 'engineering-agentic-systems']);

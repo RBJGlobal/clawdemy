@@ -9,7 +9,7 @@
 // Reads all data from the track manifest (src/data/tracks.ts), the single
 // source of truth. No commerce signals (no ratings/price/enrollment) per §5.
 import type { Track } from '../data/tracks';
-import { THEMES } from '../data/tracks';
+import { THEMES, trackPageHref } from '../data/tracks';
 import { THEME_ICON_PATHS } from '../data/theme-icons';
 import { compactDurationLabel, trackMetrics } from '../data/curriculum-metrics';
 
@@ -62,7 +62,7 @@ const levelColor = LEVEL_COLOR[track.level] ?? '#64748b';
 
 const Tag = isLive ? 'a' : 'div';
 const linkAttrs = isLive
-	? { href: track.href, 'aria-label': `${track.title}, ${track.lessons} lessons` }
+	? { href: trackPageHref(track), 'aria-label': `${track.title}, ${track.lessons} lessons` }
 	: {};
 ---
 

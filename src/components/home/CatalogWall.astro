@@ -27,7 +27,7 @@
  * build time. Adding a track to tracks.ts without placing it here fails the
  * build with the slug named, rather than silently dropping it from the wall.
  */
-import { TRACKS, THEMES } from '../../data/tracks';
+import { TRACKS, THEMES, trackPageHref } from '../../data/tracks';
 import type { ThemeKey } from '../../data/tracks';
 import { THEME_ICON_PATHS } from '../../data/theme-icons';
 import { compactDurationLabel, trackMetrics } from '../../data/curriculum-metrics';
@@ -178,7 +178,7 @@ const tiles = WALL_ORDER.map((slug, index) => {
 
 				return (
 					<li class={classes} style={`--accent-base: ${theme.accent}; --i: ${stagger}`}>
-						<Tag class="wt-in" {...(planned ? {} : { href: track.href })}>
+						<Tag class="wt-in" {...(planned ? {} : { href: trackPageHref(track) })}>
 							<span class="wt-num">
 								<span class="wt-ico" aria-hidden="true">
 									<svg

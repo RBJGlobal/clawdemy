@@ -97,3 +97,6 @@ audits/
 
 # This audit's own report is internal governance; never publish it.
 /_governance-purge-report-*.md
+
+# Local copies of track videos for `astro dev`; production plays them from R2.
+public/videos-local/

@@ -42,7 +42,7 @@ test('AI Foundations track page: video, seven phases, every lesson, start button
 });
 
 test('a track page without a video lists its lessons and is kept out of search', async ({ page }) => {
-	await page.goto('/tracks/git-workflow/');
+	await page.goto('/tracks/classical-machine-learning/');
 	await expect(page.locator('.trk-video')).toHaveCount(0);
 	expect(await page.locator('a.trk-lesson').count()).toBeGreaterThan(5);
 	await expect(page.locator('meta[name="robots"][content="noindex, follow"]')).toHaveCount(1);

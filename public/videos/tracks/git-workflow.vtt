@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.692
+How can several AI agents work on the same project at once,
+
+4
+00:00:12.692 --> 00:00:14.468
+without overwriting each other?
+
+5
+00:00:15.218 --> 00:00:20.025
+Today, Track 7: Git Workflow, from Solo to Multi-Agent Teams.
+
+6
+00:00:20.025 --> 00:00:26.410
+Your first commit, all the way to AI agents working side by side, in four phases.
+
+7
+00:00:27.160 --> 00:00:32.129
+Phase one: foundations. Each commit saves a snapshot you can revisit.
+
+8
+00:00:32.879 --> 00:00:35.762
+Phase two: branching and collaboration.
+
+9
+00:00:35.762 --> 00:00:38.423
+Branches let you try changes safely,
+
+10
+00:00:38.423 --> 00:00:43.746
+and pull requests let others review them before they join the main work.
+
+11
+00:00:44.496 --> 00:00:47.194
+Phase three: workflows in the wild.
+
+12
+00:00:47.194 --> 00:00:52.437
+How real teams organize branches, tag releases, and tidy up history.
+
+13
+00:00:53.187 --> 00:00:55.323
+Phase four: multi-agent teams.
+
+14
+00:00:55.323 --> 00:00:59.026
+Worktrees give each AI agent its own working folder,
+
+15
+00:00:59.026 --> 00:01:02.800
+and you review what the agents write before it ships.
+
+16
+00:01:03.550 --> 00:01:05.956
+Every lesson can be read or listened to,
+
+17
+00:01:05.956 --> 00:01:08.844
+with questions and flashcards to check yourself.
+
+18
+00:01:09.594 --> 00:01:13.180
+By the end, you can use git with confidence: on your own,
+
+19
+00:01:13.180 --> 00:01:15.445
+with a team, or alongside AI agents.
+
+20
+00:01:16.195 --> 00:01:22.186
+Start Track 7, Git Workflow: From Solo to Multi-Agent Teams, free at clawdemy.org.
+

@@ -22,7 +22,7 @@ export const VIDEO_BASE = 'https://audio.clawdemy.org/videos/tracks/';
  * @property {string} file      mp4 object name in the bucket (and in public/videos-local/ for dev)
  * @property {string} poster    path of the poster image under public/
  * @property {string} captions  path of the WebVTT captions under public/
- * @property {number} seconds   running time, for the label under the player
+ * @property {number} seconds   running time, for the player's accessible label
  * @property {string} intro     one paragraph of editorial copy shown under the title
  */
 

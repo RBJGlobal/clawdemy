@@ -24,6 +24,10 @@ export const VIDEO_BASE = 'https://audio.clawdemy.org/videos/tracks/';
  * @property {string} captions  path of the WebVTT captions under public/
  * @property {number} seconds   running time, for the player's accessible label
  * @property {string} intro     one paragraph of editorial copy shown under the title
+ * @property {string} uploaded  date the video first went live on clawdemy.org (YYYY-MM-DD), for the
+ *                              page's VideoObject structured data
+ * @property {string} [youtube] public YouTube address of the same film; set only once it is uploaded,
+ *                              and the page then shows a "Watch on YouTube" link under the player
  */
 
 /** @type {Record<string, TrackVideo>} */
@@ -33,6 +37,8 @@ export const TRACK_VIDEOS = {
 		poster: '/videos/tracks/ai-foundations-poster.jpg',
 		captions: '/videos/tracks/ai-foundations.vtt',
 		seconds: 83,
+		uploaded: '2026-11-28',
+		youtube: 'https://www.youtube.com/watch?v=5QaINaYQlkc',
 		intro:
 			'How does an AI chatbot actually come up with its answers? This track explains it in plain language, one idea at a time: how a model reads text, how it works out which words belong together, how it is trained, how it learns to be helpful, how it is steered while it answers, how it reasons and uses tools, and how we judge it and where to be careful.',
 	},
@@ -41,6 +47,8 @@ export const TRACK_VIDEOS = {
 		poster: '/videos/tracks/visual-math-linear-algebra-poster.jpg',
 		captions: '/videos/tracks/visual-math-linear-algebra.vtt',
 		seconds: 70,
+		uploaded: '2026-11-28',
+		youtube: 'https://www.youtube.com/watch?v=UQQNWzTdo30',
 		intro:
 			'How can a matrix turn a square into a slanted shape? This track answers it with pictures instead of formulas: what a vector is, how a matrix moves the whole plane, what the determinant and the dot product measure, and why some vectors, the eigenvectors, stay on their own line.',
 	},
@@ -49,6 +57,7 @@ export const TRACK_VIDEOS = {
 		poster: '/videos/tracks/visual-math-calculus-poster.jpg',
 		captions: '/videos/tracks/visual-math-calculus.vtt',
 		seconds: 71,
+		uploaded: '2026-11-29',
 		intro:
 			'How can cutting a circle into thin rings tell you its area? This track answers it with pictures instead of formulas: what a derivative is, the rules that make derivatives easy to work out, including the chain rule that neural networks use to work out how each weight affects the error, and how integrals add up thin slices and undo derivatives.',
 	},
@@ -57,6 +66,7 @@ export const TRACK_VIDEOS = {
 		poster: '/videos/tracks/git-workflow-poster.jpg',
 		captions: '/videos/tracks/git-workflow.vtt',
 		seconds: 84,
+		uploaded: '2026-11-29',
 		intro:
 			'How can several AI agents work on the same project at once without overwriting each other? This track builds the answer step by step: commits as snapshots you can revisit, branches and pull requests, the workflows real teams use, and finally worktrees and review habits for working alongside AI agents.',
 	},
@@ -65,6 +75,7 @@ export const TRACK_VIDEOS = {
 		poster: '/videos/tracks/privacy-local-first-poster.jpg',
 		captions: '/videos/tracks/privacy-local-first.vtt',
 		seconds: 58,
+		uploaded: '2026-11-29',
 		intro:
 			'When you click Send in a cloud AI tool, where do your words go? This short track helps you name what actually worries you, decide what you are protecting and from whom, and follow a prompt from your keyboard to the provider and back, so you can check what you share before you paste it.',
 	},

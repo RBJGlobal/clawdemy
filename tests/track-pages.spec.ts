@@ -20,6 +20,16 @@ test('AI Foundations track page: video, seven phases, every lesson, start button
 	const vtt = await (await request.get((await video.locator('track').getAttribute('src'))!)).text();
 	expect(vtt.startsWith('WEBVTT')).toBe(true);
 
+	// Search engines get the video as schema.org VideoObject, and the same film links to YouTube.
+	const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+	const vo = ld.map((t) => JSON.parse(t)).find((d) => d['@type'] === 'VideoObject');
+	expect(vo).toBeTruthy();
+	expect(vo.contentUrl).toMatch(/^https:\/\/audio\.clawdemy\.org\/videos\/tracks\/ai-foundations-preview-v\d+\.mp4$/);
+	expect(vo.thumbnailUrl).toBe('https://clawdemy.org/videos/tracks/ai-foundations-poster.jpg');
+	expect(vo.duration).toMatch(/^PT\d+M\d+S$/);
+	expect(vo.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+	await expect(page.locator('.trk-video figcaption a')).toHaveAttribute('href', /^https:\/\/www\.youtube\.com\/watch\?v=/);
+
 	// Seven phases, in order, each with lessons.
 	const kickers = await page.locator('.trk-section__kicker').allTextContents();
 	expect(kickers).toEqual(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Phase 5', 'Phase 6', 'Phase 7']);

@@ -115,7 +115,6 @@ const description = video ? video.intro : `${track.blurb} A free Clawdemy track.
 				<track kind="captions" srclang="en" label="English" src={video.captions} />
 				<a href={videoSrc}>Download the video</a>
 			</video>
-			<figcaption>{track.title} in {videoLength}. Captions are in the player menu.</figcaption>
 		</figure>
 	)}
 
@@ -182,7 +181,7 @@ const description = video ? video.intro : `${track.blurb} A free Clawdemy track.
 		color: var(--sl-color-gray-2, #475569);
 	}
 	.trk-video {
-		margin: 1.5rem 0 0;
+		margin: 1.5rem 0;
 		max-width: 52rem;
 	}
 	.trk-video video {
@@ -192,11 +191,6 @@ const description = video ? video.intro : `${track.blurb} A free Clawdemy track.
 		border-radius: 12px;
 		background: #122438;
 		box-shadow: 0 10px 30px rgba(18, 36, 56, 0.18);
-	}
-	.trk-video figcaption {
-		margin-top: 0.5rem;
-		font-size: 0.85rem;
-		color: var(--sl-color-gray-3, #64748b);
 	}
 	.trk-start {
 		margin-top: 1.5rem;

@@ -22,7 +22,7 @@ export const VIDEO_BASE = 'https://audio.clawdemy.org/videos/tracks/';
  * @property {string} file      mp4 object name in the bucket (and in public/videos-local/ for dev)
  * @property {string} poster    path of the poster image under public/
  * @property {string} captions  path of the WebVTT captions under public/
- * @property {number} seconds   running time, for the label under the player
+ * @property {number} seconds   running time, for the player's accessible label
  * @property {string} intro     one paragraph of editorial copy shown under the title
  */
 
@@ -43,6 +43,30 @@ export const TRACK_VIDEOS = {
 		seconds: 70,
 		intro:
 			'How can a matrix turn a square into a slanted shape? This track answers it with pictures instead of formulas: what a vector is, how a matrix moves the whole plane, what the determinant and the dot product measure, and why some vectors, the eigenvectors, stay on their own line.',
+	},
+	'visual-math-calculus': {
+		file: 'visual-math-calculus-preview-v1.mp4',
+		poster: '/videos/tracks/visual-math-calculus-poster.jpg',
+		captions: '/videos/tracks/visual-math-calculus.vtt',
+		seconds: 71,
+		intro:
+			'How can cutting a circle into thin rings tell you its area? This track answers it with pictures instead of formulas: what a derivative is, the rules that make derivatives easy to work out, including the chain rule that neural networks use to work out how each weight affects the error, and how integrals add up thin slices and undo derivatives.',
+	},
+	'git-workflow': {
+		file: 'git-workflow-preview-v1.mp4',
+		poster: '/videos/tracks/git-workflow-poster.jpg',
+		captions: '/videos/tracks/git-workflow.vtt',
+		seconds: 84,
+		intro:
+			'How can several AI agents work on the same project at once without overwriting each other? This track builds the answer step by step: commits as snapshots you can revisit, branches and pull requests, the workflows real teams use, and finally worktrees and review habits for working alongside AI agents.',
+	},
+	'privacy-local-first': {
+		file: 'privacy-local-first-preview-v1.mp4',
+		poster: '/videos/tracks/privacy-local-first-poster.jpg',
+		captions: '/videos/tracks/privacy-local-first.vtt',
+		seconds: 58,
+		intro:
+			'When you click Send in a cloud AI tool, where do your words go? This short track helps you name what actually worries you, decide what you are protecting and from whom, and follow a prompt from your keyboard to the provider and back, so you can check what you share before you paste it.',
 	},
 };
 

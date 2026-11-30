@@ -58,6 +58,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/visual-math-calculus.vtt',
 		seconds: 71,
 		uploaded: '2026-11-29',
+		youtube: 'https://www.youtube.com/watch?v=WBN5N1_feX4',
 		intro:
 			'How can cutting a circle into thin rings tell you its area? This track answers it with pictures instead of formulas: what a derivative is, the rules that make derivatives easy to work out, including the chain rule that neural networks use to work out how each weight affects the error, and how integrals add up thin slices and undo derivatives.',
 	},
@@ -67,6 +68,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/git-workflow.vtt',
 		seconds: 84,
 		uploaded: '2026-11-29',
+		youtube: 'https://www.youtube.com/watch?v=ECDR2I3R93Y',
 		intro:
 			'How can several AI agents work on the same project at once without overwriting each other? This track builds the answer step by step: commits as snapshots you can revisit, branches and pull requests, the workflows real teams use, and finally worktrees and review habits for working alongside AI agents.',
 	},
@@ -76,6 +78,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/privacy-local-first.vtt',
 		seconds: 58,
 		uploaded: '2026-11-29',
+		youtube: 'https://www.youtube.com/watch?v=O0rfSbsiZQk',
 		intro:
 			'When you click Send in a cloud AI tool, where do your words go? This short track helps you name what actually worries you, decide what you are protecting and from whom, and follow a prompt from your keyboard to the provider and back, so you can check what you share before you paste it.',
 	},

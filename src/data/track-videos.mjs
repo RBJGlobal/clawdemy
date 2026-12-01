@@ -88,6 +88,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/statistics-and-probability.vtt',
 		seconds: 78,
 		uploaded: '2026-12-01',
+		youtube: 'https://www.youtube.com/watch?v=SYu9Sg6r7hg',
 		intro:
 			'Why does the average salary look so high, when most people earn less? This track teaches the math of uncertainty that machine learning runs on, in plain language: describing data by its center, spread and shape, the laws of chance and how Bayes\' theorem updates a belief when new evidence arrives, random variables and the bell curve, and how sure you can be that a result is not just luck.',
 	},
@@ -97,6 +98,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/classical-machine-learning.vtt',
 		seconds: 77,
 		uploaded: '2026-12-01',
+		youtube: 'https://www.youtube.com/watch?v=SlRc31teruI',
 		intro:
 			'A fraud detector gets 99 percent right. How could it miss every case of fraud? This track covers the machine learning methods that came before deep learning: fitting lines, decision trees and forests of trees that vote, finding groups in data that has no answers attached, and testing a model on data it has never seen so you can tell whether it is honestly any good.',
 	},
@@ -106,6 +108,7 @@ export const TRACK_VIDEOS = {
 		captions: '/videos/tracks/neural-network-intuition.vtt',
 		seconds: 75,
 		uploaded: '2026-12-01',
+		youtube: 'https://www.youtube.com/watch?v=kEtgbaEc2Os',
 		intro:
 			'Why can\'t you just give a computer the rules for reading a handwritten 3? This track explains what a neural network is and how it learns, starting from one handwritten digit: how layers of neurons pass numbers forward, how one number scores how wrong the network is and training walks downhill to make it small, and how backpropagation works out how each weight affects the error.',
 	},

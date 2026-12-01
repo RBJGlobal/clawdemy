@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.935
+Why can't you just give a computer the rules for reading a handwritten 3?
+
+4
+00:00:13.685 --> 00:00:17.265
+Today, Track 11: Neural Network Intuition.
+
+5
+00:00:17.265 --> 00:00:24.170
+What a neural network is, and how it learns, starting from one handwritten digit.
+
+6
+00:00:24.170 --> 00:00:26.131
+There are three phases.
+
+7
+00:00:26.881 --> 00:00:28.870
+Phase one: network structure.
+
+8
+00:00:28.870 --> 00:00:33.534
+Each neuron holds one number, and layers pass those numbers forward,
+
+9
+00:00:33.534 --> 00:00:37.237
+from the pixels of an image to a score for each digit.
+
+10
+00:00:37.987 --> 00:00:40.018
+Phase two: how networks learn.
+
+11
+00:00:40.018 --> 00:00:42.929
+One number scores how wrong the network is,
+
+12
+00:00:42.929 --> 00:00:45.975
+and training walks downhill to make it small.
+
+13
+00:00:46.725 --> 00:00:48.608
+Phase three: backpropagation.
+
+14
+00:00:48.608 --> 00:00:54.062
+It works backward through the layers to calculate how each weight affects the error.
+
+15
+00:00:54.812 --> 00:00:57.240
+Every lesson can be read or listened to,
+
+16
+00:00:57.240 --> 00:01:00.153
+with questions and flashcards to check yourself.
+
+17
+00:01:00.903 --> 00:01:04.454
+By the end, you can walk through one full training step,
+
+18
+00:01:04.454 --> 00:01:07.497
+and explain in one picture how a network learns.
+
+19
+00:01:08.247 --> 00:01:13.123
+Start Track 11, Neural Network Intuition, free at clawdemy.org.
+

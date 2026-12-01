@@ -82,6 +82,33 @@ export const TRACK_VIDEOS = {
 		intro:
 			'When you click Send in a cloud AI tool, where do your words go? This short track helps you name what actually worries you, decide what you are protecting and from whom, and follow a prompt from your keyboard to the provider and back, so you can check what you share before you paste it.',
 	},
+	'statistics-and-probability': {
+		file: 'statistics-and-probability-preview-v1.mp4',
+		poster: '/videos/tracks/statistics-and-probability-poster.jpg',
+		captions: '/videos/tracks/statistics-and-probability.vtt',
+		seconds: 78,
+		uploaded: '2026-12-01',
+		intro:
+			'Why does the average salary look so high, when most people earn less? This track teaches the math of uncertainty that machine learning runs on, in plain language: describing data by its center, spread and shape, the laws of chance and how Bayes\' theorem updates a belief when new evidence arrives, random variables and the bell curve, and how sure you can be that a result is not just luck.',
+	},
+	'classical-machine-learning': {
+		file: 'classical-machine-learning-preview-v1.mp4',
+		poster: '/videos/tracks/classical-machine-learning-poster.jpg',
+		captions: '/videos/tracks/classical-machine-learning.vtt',
+		seconds: 77,
+		uploaded: '2026-12-01',
+		intro:
+			'A fraud detector gets 99 percent right. How could it miss every case of fraud? This track covers the machine learning methods that came before deep learning: fitting lines, decision trees and forests of trees that vote, finding groups in data that has no answers attached, and testing a model on data it has never seen so you can tell whether it is honestly any good.',
+	},
+	'neural-network-intuition': {
+		file: 'neural-network-intuition-preview-v1.mp4',
+		poster: '/videos/tracks/neural-network-intuition-poster.jpg',
+		captions: '/videos/tracks/neural-network-intuition.vtt',
+		seconds: 75,
+		uploaded: '2026-12-01',
+		intro:
+			'Why can\'t you just give a computer the rules for reading a handwritten 3? This track explains what a neural network is and how it learns, starting from one handwritten digit: how layers of neurons pass numbers forward, how one number scores how wrong the network is and training walks downhill to make it small, and how backpropagation works out how each weight affects the error.',
+	},
 };
 
 /** Track pages that are indexed and listed in the sitemap: the ones with editorial copy. */

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.146
+How does a model built for words take in a photo?
+
+4
+00:00:12.896 --> 00:00:16.611
+The photo is cut into patches that become a short sentence of tokens.
+
+5
+00:00:17.361 --> 00:00:20.065
+Today, Track 24: Multimodal AI.
+
+6
+00:00:20.065 --> 00:00:27.392
+You'll see one model handle words, pictures, sound and video. There are four phases.
+
+7
+00:00:28.142 --> 00:00:34.690
+Phase one: orientation. One shared model keeps detail that a chain of models loses.
+
+8
+00:00:35.440 --> 00:00:37.885
+Phase two: large multimodal models.
+
+9
+00:00:37.885 --> 00:00:43.056
+Give language models vision, or start from mixed data, then add reasoning.
+
+10
+00:00:43.806 --> 00:00:45.924
+Phase three: generative models.
+
+11
+00:00:45.924 --> 00:00:50.911
+Transformers turn noise into pictures, then video that must stay in step.
+
+12
+00:00:51.661 --> 00:00:53.954
+Phase four: advanced directions.
+
+13
+00:00:53.954 --> 00:00:59.974
+See models that predict meaning instead of pixels, study cells, and run in products.
+
+14
+00:01:00.724 --> 00:01:03.067
+Every lesson can be read or listened to,
+
+15
+00:01:03.067 --> 00:01:05.879
+with questions and flashcards to check yourself.
+
+16
+00:01:06.629 --> 00:01:11.195
+By the end, you can spot one pattern in most multimodal systems:
+
+17
+00:01:11.195 --> 00:01:14.477
+everything becomes tokens for one transformer.
+
+18
+00:01:15.227 --> 00:01:20.614
+Start Track 24, Multimodal AI. It's free at clawdemy.org.
+

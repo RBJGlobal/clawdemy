@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.378
+If photos are flat, how can a computer judge distance?
+
+4
+00:00:13.128 --> 00:00:17.343
+One way is to compare two views. Close one eye, then the other.
+
+5
+00:00:17.343 --> 00:00:21.023
+Your fingertip seems to shift more than the background.
+
+6
+00:00:21.773 --> 00:00:24.261
+Today, Track 16: Computer Vision.
+
+7
+00:00:24.261 --> 00:00:29.992
+How machines learn to see, and to make new pictures. There are three phases.
+
+8
+00:00:30.742 --> 00:00:32.977
+Phase one: foundations for vision.
+
+9
+00:00:32.977 --> 00:00:35.475
+Photos are just numbers to a computer,
+
+10
+00:00:35.475 --> 00:00:38.498
+and models learn patterns from labeled photos.
+
+11
+00:00:39.248 --> 00:00:41.541
+Phase two: how machines see.
+
+12
+00:00:41.541 --> 00:00:46.128
+Small filters find patterns, then networks find objects,
+
+13
+00:00:46.128 --> 00:00:49.650
+mark their pixels, and make sense of video.
+
+14
+00:00:50.400 --> 00:00:53.756
+Phase three: generating and grounding vision.
+
+15
+00:00:53.756 --> 00:00:57.111
+Models learn without labels, make new images,
+
+16
+00:00:57.111 --> 00:01:00.989
+see in three dimensions, and link pictures to words.
+
+17
+00:01:01.739 --> 00:01:04.314
+Every lesson can be read or listened to,
+
+18
+00:01:04.314 --> 00:01:07.404
+with questions and flashcards to check yourself.
+
+19
+00:01:08.154 --> 00:01:13.077
+By the end, you can explain how almost any vision system works, and how it can fail.
+
+20
+00:01:13.827 --> 00:01:17.264
+Start Track 16, Computer Vision. It's free at clawdemy.org.
+

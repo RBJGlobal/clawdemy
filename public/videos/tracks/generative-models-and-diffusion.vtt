@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.703
+How can a computer make a brand new picture out of random noise?
+
+4
+00:00:13.453 --> 00:00:15.174
+It starts with pure noise.
+
+5
+00:00:15.174 --> 00:00:20.140
+A neural network removes a little at a time, until a clear picture is left.
+
+6
+00:00:20.890 --> 00:00:24.464
+Today, Track 19: Generative Models and Diffusion.
+
+7
+00:00:24.464 --> 00:00:30.225
+The math behind machines that generate images and more. There are three phases.
+
+8
+00:00:30.975 --> 00:00:33.364
+Phase one: generative foundations.
+
+9
+00:00:33.364 --> 00:00:38.777
+Meet the four main approaches, then the math of fitting a model to real data.
+
+10
+00:00:39.527 --> 00:00:42.071
+Phase two: latent and adversarial.
+
+11
+00:00:42.071 --> 00:00:47.310
+Compress data into a hidden code, pit two networks against each other,
+
+12
+00:00:47.310 --> 00:00:49.929
+and learn how to judge the results.
+
+13
+00:00:50.679 --> 00:00:53.644
+Phase three: energy, score, diffusion.
+
+14
+00:00:53.644 --> 00:00:57.312
+Learn which way leads toward real-looking data,
+
+15
+00:00:57.312 --> 00:01:02.150
+build that into diffusion, then place real systems on the map.
+
+16
+00:01:02.900 --> 00:01:05.180
+Every lesson can be read or listened to,
+
+17
+00:01:05.180 --> 00:01:07.915
+with questions and flashcards to check yourself.
+
+18
+00:01:08.665 --> 00:01:13.774
+By the end, you can tell which of four approaches almost any new generative system uses.
+
+19
+00:01:14.524 --> 00:01:19.539
+Start Track 19, Generative Models and Diffusion. It's free at clawdemy.org.
+

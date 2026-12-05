@@ -52,9 +52,10 @@ test('AI Foundations track page: video, seven phases, every lesson, start button
 });
 
 test('a track page without a video lists its lessons and is kept out of search', async ({ page }) => {
-	await page.goto('/tracks/intro-to-deep-learning/');
+	// Getting Started (Track 1) is the one live track whose video waits for its product launch.
+	await page.goto('/tracks/getting-started/');
 	await expect(page.locator('.trk-video')).toHaveCount(0);
-	expect(await page.locator('a.trk-lesson').count()).toBeGreaterThan(5);
+	expect(await page.locator('a.trk-lesson').count()).toBeGreaterThanOrEqual(3);
 	await expect(page.locator('meta[name="robots"][content="noindex, follow"]')).toHaveCount(1);
 });
 
@@ -66,6 +67,17 @@ test('theme pages and hand-written track hubs still have their own pages', async
 		await page.goto(path);
 		await expect(page.locator(marker)).toHaveCount(1);
 		await expect(page.locator('.trk-lessons')).toHaveCount(0);
+	}
+});
+
+test('the hand-written track hubs show their preview video too', async ({ page }) => {
+	for (const slug of ['ai-agent-teams', 'engineering-agentic-systems']) {
+		await page.goto(`/tracks/${slug}/`);
+		await expect(page.locator('.trk-video video')).toHaveCount(1);
+		await expect(page.locator('.trk-video video source')).toHaveAttribute('src', new RegExp(`${slug}-preview-v\\d+\\.mp4$`));
+		await expect(page.locator('.trk-video video track[kind="captions"]')).toHaveAttribute('src', `/videos/tracks/${slug}.vtt`);
+		const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+		expect(schemas.some((j) => JSON.parse(j)['@type'] === 'VideoObject')).toBe(true);
 	}
 });
 

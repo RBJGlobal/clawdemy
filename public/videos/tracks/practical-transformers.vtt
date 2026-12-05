@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.656
+How much code does it take to tell a happy sentence from an angry one?
+
+4
+00:00:13.406 --> 00:00:15.671
+Just a few lines. You name the task,
+
+5
+00:00:15.671 --> 00:00:19.258
+and a trained model labels each one positive or negative.
+
+6
+00:00:20.008 --> 00:00:24.248
+Today, Track 14: Practical Transformers with Hugging Face.
+
+7
+00:00:24.248 --> 00:00:29.147
+Use ready-made models with a little Python, and make them your own.
+
+8
+00:00:29.147 --> 00:00:30.828
+There are three phases.
+
+9
+00:00:31.578 --> 00:00:33.942
+Phase one: the transformers library.
+
+10
+00:00:33.942 --> 00:00:39.194
+Run a model someone else trained, teach it with your own examples, and share it.
+
+11
+00:00:39.944 --> 00:00:43.025
+Phase two: data, tokenizers and tasks.
+
+12
+00:00:43.025 --> 00:00:49.428
+Clean up your data, and split text into tokens, the small pieces a model reads.
+
+13
+00:00:49.428 --> 00:00:53.319
+Then match each task to the right kind of model.
+
+14
+00:00:54.069 --> 00:00:56.389
+Phase three: demos and the frontier.
+
+15
+00:00:56.389 --> 00:00:59.289
+Put a model in a small web app you can share,
+
+16
+00:00:59.289 --> 00:01:02.382
+and see how models learn to follow instructions.
+
+17
+00:01:03.132 --> 00:01:05.602
+Every lesson can be read or listened to,
+
+18
+00:01:05.602 --> 00:01:08.565
+with questions and flashcards to check yourself.
+
+19
+00:01:09.315 --> 00:01:11.903
+By the end, you can run a ready-made model,
+
+20
+00:01:11.903 --> 00:01:15.213
+adapt it to your data, and share a demo people can try.
+
+21
+00:01:15.963 --> 00:01:21.443
+Start Track 14, Practical Transformers with Hugging Face. It's free at clawdemy.org.
+

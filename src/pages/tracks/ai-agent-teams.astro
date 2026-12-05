@@ -19,6 +19,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { TRACKS } from '../../data/tracks';
 import { trackMetrics } from '../../data/curriculum-metrics';
+import TrackVideo from '../../components/TrackVideo.astro';
 
 const track = TRACKS.find((t) => t.slug === 'ai-agent-teams')!;
 // Narration time is MEASURED from the read-along timing files, not estimated
@@ -175,6 +176,8 @@ const courseSchema = {
 		not investment, financial, or trading advice, and nothing here is a
 		recommendation to buy or sell anything.
 	</blockquote>
+
+	<TrackVideo slug={track.slug} title={track.title} />
 
 	<h2>What you will learn</h2>
 	<ul class="hub-points">

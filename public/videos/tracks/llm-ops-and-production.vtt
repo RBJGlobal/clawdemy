@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:13.492
+How do you know a chatbot is still giving good answers a week after launch?
+
+4
+00:00:14.242 --> 00:00:17.772
+You log every request, and you check a sample of real answers.
+
+5
+00:00:18.522 --> 00:00:21.403
+Today, Track 21: LLM Ops and Production.
+
+6
+00:00:21.403 --> 00:00:27.020
+Take an app from first demo to one people can rely on. There are three phases.
+
+7
+00:00:27.770 --> 00:00:30.417
+Phase one: foundations and first app.
+
+8
+00:00:30.417 --> 00:00:35.711
+Build a small app, learn a model's limits, and write prompts you can test.
+
+9
+00:00:36.461 --> 00:00:38.797
+Phase two: building production apps.
+
+10
+00:00:38.797 --> 00:00:42.365
+Add your documents and tools, design how people use it,
+
+11
+00:00:42.365 --> 00:00:44.635
+and keep it working once it's live.
+
+12
+00:00:45.385 --> 00:00:47.847
+Phase three: advanced and the field.
+
+13
+00:00:47.847 --> 00:00:52.908
+See where models are heading, when to train your own, and how agents work.
+
+14
+00:00:53.658 --> 00:00:56.107
+Every lesson can be read or listened to,
+
+15
+00:00:56.107 --> 00:00:59.045
+with questions and flashcards to check yourself.
+
+16
+00:00:59.795 --> 00:01:02.812
+By the end, you can ship a small app, with the tests,
+
+17
+00:01:02.812 --> 00:01:05.089
+logs and cost checks to keep it working.
+
+18
+00:01:05.839 --> 00:01:10.251
+Start Track 21, LLM Ops and Production. It's free at clawdemy.org.
+

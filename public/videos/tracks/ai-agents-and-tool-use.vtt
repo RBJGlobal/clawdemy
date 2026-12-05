@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:13.028
+How can a chatbot that cannot look anything up tell you tomorrow's weather?
+
+4
+00:00:13.778 --> 00:00:15.835
+Give it a weather tool and a loop.
+
+5
+00:00:15.835 --> 00:00:18.678
+The model writes a request, plain code runs it,
+
+6
+00:00:18.678 --> 00:00:20.976
+and the model answers from the result.
+
+7
+00:00:21.726 --> 00:00:24.942
+Today, Track 20: AI Agents and Tool Use.
+
+8
+00:00:24.942 --> 00:00:30.329
+You'll see how a model can take actions, not just answer questions.
+
+9
+00:00:30.329 --> 00:00:32.178
+There are three phases.
+
+10
+00:00:32.928 --> 00:00:34.700
+Phase one: what agents are.
+
+11
+00:00:34.700 --> 00:00:40.080
+A model in a loop with tools, and whether to build it yourself or use a framework.
+
+12
+00:00:40.830 --> 00:00:43.305
+Phase two: agent design patterns.
+
+13
+00:00:43.305 --> 00:00:47.206
+Tool descriptions, memory, searching your documents,
+
+14
+00:00:47.206 --> 00:00:50.582
+planning, teams of agents, and self-checking.
+
+15
+00:00:51.332 --> 00:00:53.345
+Phase three: production agents.
+
+16
+00:00:53.345 --> 00:00:56.332
+How an agent fails on its own or under attack,
+
+17
+00:00:56.332 --> 00:00:58.995
+and the guardrails that limit the damage.
+
+18
+00:00:59.745 --> 00:01:02.172
+Every lesson can be read or listened to,
+
+19
+00:01:02.172 --> 00:01:05.085
+with questions and flashcards to check yourself.
+
+20
+00:01:05.835 --> 00:01:11.037
+By the end, you can explain how an agent works, and how it can fail or be attacked.
+
+21
+00:01:11.787 --> 00:01:16.477
+Start Track 20, AI Agents and Tool Use. It's free at clawdemy.org.
+

@@ -1,0 +1,93 @@
+---
+// A track's preview video: the self-hosted player with poster and captions, a
+// "Watch on YouTube" link once the film is on YouTube, and the page's schema.org
+// VideoObject. Renders nothing for a track without an entry in TRACK_VIDEOS.
+//
+// Used by the generated track pages (/tracks/[track].astro) and by the two
+// hand-written track hubs, so every track page shows its video the same way.
+import { TRACK_VIDEOS, VIDEO_BASE } from '../data/track-videos.mjs';
+
+interface Props {
+	/** Track slug, the key in TRACK_VIDEOS. */
+	slug: string;
+	/** Track title, for the player's accessible label and the VideoObject name. */
+	title: string;
+}
+
+const { slug, title } = Astro.props;
+const video = TRACK_VIDEOS[slug as keyof typeof TRACK_VIDEOS];
+
+const videoSrc = video
+	? import.meta.env.DEV
+		? `/videos-local/${video.file}`
+		: `${VIDEO_BASE}${video.file}`
+	: '';
+const videoLength = video
+	? `${Math.floor(video.seconds / 60)}:${String(video.seconds % 60).padStart(2, '0')}`
+	: '';
+// schema.org VideoObject, so search engines can tell the page carries a video. Every value comes from
+// track-videos.mjs or the track list; the mp4 address is the public one even during `astro dev`.
+const videoSchema = video
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'VideoObject',
+			name: `Clawdemy track preview: ${title}`,
+			description: video.intro,
+			thumbnailUrl: new URL(video.poster, Astro.site).href,
+			uploadDate: video.uploaded,
+			duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+			contentUrl: `${VIDEO_BASE}${video.file}`,
+			inLanguage: 'en',
+			isAccessibleForFree: true,
+			publisher: { '@type': 'Organization', name: 'Clawdemy', url: 'https://clawdemy.org/' },
+			...(video.youtube ? { sameAs: video.youtube } : {}),
+		}
+	: null;
+---
+
+{video && (
+	<figure class="trk-video">
+		<video
+			controls
+			playsinline
+			preload="metadata"
+			poster={video.poster}
+			aria-label={`${title} in ${videoLength}: a short video about this track`}
+		>
+			<source src={videoSrc} type="video/mp4" />
+			<track kind="captions" srclang="en" label="English" src={video.captions} />
+			<a href={videoSrc}>Download the video</a>
+		</video>
+		{video.youtube && (
+			<figcaption>
+				<a href={video.youtube} rel="noopener">Watch on YouTube</a>
+			</figcaption>
+		)}
+	</figure>
+)}
+{videoSchema && (
+	<script
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(videoSchema).replace(/</g, '\\u003c')}
+	/>
+)}
+
+<style>
+	.trk-video {
+		margin: 1.5rem 0;
+		max-width: 52rem;
+	}
+	.trk-video figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.9rem;
+	}
+	.trk-video video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: 12px;
+		background: #122438;
+		box-shadow: 0 10px 30px rgba(18, 36, 56, 0.18);
+	}
+</style>

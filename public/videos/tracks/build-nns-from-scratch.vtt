@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.935
+Why can a chatbot struggle to count the letter R in strawberry?
+
+4
+00:00:13.685 --> 00:00:17.572
+It mostly sees chunks called tokens, not single letters.
+
+5
+00:00:17.572 --> 00:00:20.001
+One token can hold several letters.
+
+6
+00:00:20.751 --> 00:00:24.271
+Today, Track 13: Build Neural Networks from Scratch.
+
+7
+00:00:24.271 --> 00:00:28.739
+You build a language model piece by piece. There are three phases.
+
+8
+00:00:29.489 --> 00:00:31.403
+Phase one: the autograd engine.
+
+9
+00:00:31.403 --> 00:00:35.665
+It works out which way to nudge every number, so a network can learn.
+
+10
+00:00:36.415 --> 00:00:39.124
+Phase two: building a language model.
+
+11
+00:00:39.124 --> 00:00:44.542
+It starts by counting which letter follows which, then makes up new names.
+
+12
+00:00:45.292 --> 00:00:47.517
+Phase three: building a transformer.
+
+13
+00:00:47.517 --> 00:00:52.769
+The model learns how much weight to give earlier tokens when predicting the next one.
+
+14
+00:00:53.519 --> 00:00:55.883
+Every lesson can be read or listened to,
+
+15
+00:00:55.883 --> 00:00:58.720
+with questions and flashcards to check yourself.
+
+16
+00:00:59.470 --> 00:01:03.228
+By the end, you can follow text through every part of a language model,
+
+17
+00:01:03.228 --> 00:01:04.393
+and explain each part.
+
+18
+00:01:05.143 --> 00:01:10.576
+Start Track 13, Build Neural Networks from Scratch. It's free at clawdemy.org.
+

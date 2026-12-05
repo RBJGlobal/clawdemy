@@ -18,9 +18,9 @@ import { TRACKS } from '../../data/tracks';
 import type { Track } from '../../data/tracks';
 import { trackMetrics } from '../../data/curriculum-metrics';
 import { trackOutline } from '../../lib/track-outline';
+import TrackVideo from '../../components/TrackVideo.astro';
 import {
 	TRACK_VIDEOS,
-	VIDEO_BASE,
 	INDEXED_TRACK_PAGES,
 	HAND_WRITTEN_TRACK_PAGES,
 } from '../../data/track-videos.mjs';
@@ -70,35 +70,9 @@ const startHref = firstLesson ? lessonUrl(firstLesson.slug) : track.href;
 const phased = sections.filter((s) => s.title).length;
 const sectionWord = sections.every((s) => /^Phase \d+$/.test(s.kicker)) ? 'phase' : 'section';
 
-const videoSrc = video
-	? import.meta.env.DEV
-		? `/videos-local/${video.file}`
-		: `${VIDEO_BASE}${video.file}`
-	: '';
-const videoLength = video
-	? `${Math.floor(video.seconds / 60)}:${String(video.seconds % 60).padStart(2, '0')}`
-	: '';
 const narrated = metrics.seconds > 0 ? `${metrics.hoursLabel} narrated` : '';
 const lessonWord = metrics.lessons === 1 ? 'lesson' : 'lessons';
 const description = video ? video.intro : `${track.blurb} A free Clawdemy track.`;
-// schema.org VideoObject, so search engines can tell the page carries a video. Every value comes from
-// track-videos.mjs or the track list; the mp4 address is the public one even during `astro dev`.
-const videoSchema = video
-	? {
-			'@context': 'https://schema.org',
-			'@type': 'VideoObject',
-			name: `Clawdemy track preview: ${track.title}`,
-			description: video.intro,
-			thumbnailUrl: new URL(video.poster, Astro.site).href,
-			uploadDate: video.uploaded,
-			duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
-			contentUrl: `${VIDEO_BASE}${video.file}`,
-			inLanguage: 'en',
-			isAccessibleForFree: true,
-			publisher: { '@type': 'Organization', name: 'Clawdemy', url: 'https://clawdemy.org/' },
-			...(video.youtube ? { sameAs: video.youtube } : {}),
-		}
-	: null;
 ---
 
 <StarlightPage
@@ -120,33 +94,7 @@ const videoSchema = video
 		<span>Free, no account needed</span>
 	</p>
 
-	{video && (
-		<figure class="trk-video">
-			<video
-				controls
-				playsinline
-				preload="metadata"
-				poster={video.poster}
-				aria-label={`${track.title} in ${videoLength}: a short video about this track`}
-			>
-				<source src={videoSrc} type="video/mp4" />
-				<track kind="captions" srclang="en" label="English" src={video.captions} />
-				<a href={videoSrc}>Download the video</a>
-			</video>
-			{video.youtube && (
-				<figcaption>
-					<a href={video.youtube} rel="noopener">Watch on YouTube</a>
-				</figcaption>
-			)}
-		</figure>
-	)}
-	{videoSchema && (
-		<script
-			type="application/ld+json"
-			is:inline
-			set:html={JSON.stringify(videoSchema).replace(/</g, '\\u003c')}
-		/>
-	)}
+	<TrackVideo slug={track.slug} title={track.title} />
 
 	<p class="trk-start">
 		<a href={startHref} class="trk-start__cta">Start lesson 1</a>
@@ -209,22 +157,6 @@ const videoSchema = video
 		font-size: 0.95rem;
 		font-weight: 600;
 		color: var(--sl-color-gray-2, #475569);
-	}
-	.trk-video {
-		margin: 1.5rem 0;
-		max-width: 52rem;
-	}
-	.trk-video figcaption {
-		margin-top: 0.5rem;
-		font-size: 0.9rem;
-	}
-	.trk-video video {
-		display: block;
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		border-radius: 12px;
-		background: #122438;
-		box-shadow: 0 10px 30px rgba(18, 36, 56, 0.18);
 	}
 	.trk-start {
 		margin-top: 1.5rem;

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:13.353
+When your app talks to Claude, how does Claude remember the earlier messages?
+
+4
+00:00:14.103 --> 00:00:18.933
+By default, it doesn't. Your app sends the full history on every call.
+
+5
+00:00:19.683 --> 00:00:22.442
+Today, Track 22: Building with Claude.
+
+6
+00:00:22.442 --> 00:00:26.509
+You build apps on the Claude API. There are four phases.
+
+7
+00:00:27.259 --> 00:00:29.198
+Phase one: API foundations.
+
+8
+00:00:29.198 --> 00:00:34.225
+Make your first call, handle streaming and errors, and choose a model.
+
+9
+00:00:34.975 --> 00:00:37.317
+Phase two: augmentation patterns.
+
+10
+00:00:37.317 --> 00:00:42.638
+Give Claude tools, connect outside tool servers, and cache what you resend.
+
+11
+00:00:43.388 --> 00:00:45.321
+Phase three: agent patterns.
+
+12
+00:00:45.321 --> 00:00:50.911
+Put Claude in a loop, choose from six patterns, and add skills and helper agents.
+
+13
+00:00:51.661 --> 00:00:53.327
+Phase four: production.
+
+14
+00:00:53.327 --> 00:00:57.745
+Watch cost and speed, test every change, and roll out safely.
+
+15
+00:00:58.495 --> 00:01:00.880
+Every lesson can be read or listened to,
+
+16
+00:01:00.880 --> 00:01:03.743
+with questions and flashcards to check yourself.
+
+17
+00:01:04.493 --> 00:01:08.904
+By the end, you can build a Claude app and check it against a rollout checklist.
+
+18
+00:01:09.654 --> 00:01:13.602
+Start Track 22, Building with Claude. It's free at clawdemy.org.
+

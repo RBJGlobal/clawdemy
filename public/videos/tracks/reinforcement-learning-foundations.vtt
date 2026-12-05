@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:12.006
+Should you always pick what has worked best so far?
+
+4
+00:00:12.756 --> 00:00:18.190
+Not always. An early win can be luck, so a learner keeps trying other options too.
+
+5
+00:00:18.940 --> 00:00:24.095
+Today, Track 17: Reinforcement Learning Foundations. There are four phases.
+
+6
+00:00:24.845 --> 00:00:29.017
+Phase one: the setup. An agent acts and earns rewards.
+
+7
+00:00:29.017 --> 00:00:33.343
+Value estimates how much reward it can expect from here.
+
+8
+00:00:34.093 --> 00:00:36.837
+Phase two: planning with a known model.
+
+9
+00:00:36.837 --> 00:00:41.198
+Knowing how the world works, you can compute the best choices.
+
+10
+00:00:41.948 --> 00:00:44.234
+Phase three: model-free learning.
+
+11
+00:00:44.234 --> 00:00:48.182
+Without that knowledge, the agent learns from experience,
+
+12
+00:00:48.182 --> 00:00:50.122
+after each try or each step.
+
+13
+00:00:50.872 --> 00:00:52.458
+Phase four: scaling up.
+
+14
+00:00:52.458 --> 00:00:57.422
+Neural networks replace tables, and agents learn their choices directly,
+
+15
+00:00:57.422 --> 00:00:59.835
+as chatbots do from human feedback.
+
+16
+00:01:00.585 --> 00:01:02.864
+Every lesson can be read or listened to,
+
+17
+00:01:02.864 --> 00:01:05.600
+with questions and flashcards to check yourself.
+
+18
+00:01:06.350 --> 00:01:12.078
+By the end, you can explain most methods in this track as one loop: estimate value,
+
+19
+00:01:12.078 --> 00:01:13.734
+improve choices, repeat.
+
+20
+00:01:14.484 --> 00:01:19.314
+Start Track 17, Reinforcement Learning Foundations. It's free at clawdemy.org.
+

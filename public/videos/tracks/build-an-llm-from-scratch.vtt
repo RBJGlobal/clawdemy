@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:11.495
+How does a text predictor become an assistant?
+
+4
+00:00:12.245 --> 00:00:14.699
+One approach starts with example answers.
+
+5
+00:00:14.699 --> 00:00:18.468
+Then people compare pairs of answers to show which they prefer.
+
+6
+00:00:19.218 --> 00:00:22.644
+Today, Track 15: Build an LLM from Scratch.
+
+7
+00:00:22.644 --> 00:00:27.903
+Every step, from raw text to an assistant. There are three phases.
+
+8
+00:00:28.653 --> 00:00:30.191
+Phase one: the model.
+
+9
+00:00:30.191 --> 00:00:35.247
+Turn text into tokens, count the cost, and lay out the model's parts.
+
+10
+00:00:35.997 --> 00:00:38.393
+Phase two: systems and efficiency.
+
+11
+00:00:38.393 --> 00:00:44.171
+Keep the chips busy, split training across many of them, and serve the model fast.
+
+12
+00:00:44.921 --> 00:00:47.884
+Phase three: scale, data and alignment.
+
+13
+00:00:47.884 --> 00:00:53.128
+Choose how big to go, find and clean the text, and measure the model.
+
+14
+00:00:53.128 --> 00:00:57.459
+Then turn it into an assistant that reasons step by step.
+
+15
+00:00:58.209 --> 00:01:00.763
+Every lesson can be read or listened to,
+
+16
+00:01:00.763 --> 00:01:03.829
+with questions and flashcards to check yourself.
+
+17
+00:01:04.579 --> 00:01:08.625
+By the end, you can explain each layer of building a language model,
+
+18
+00:01:08.625 --> 00:01:10.291
+and the choices at each one.
+
+19
+00:01:11.041 --> 00:01:15.731
+Start Track 15, Build an LLM from Scratch. It's free at clawdemy.org.
+

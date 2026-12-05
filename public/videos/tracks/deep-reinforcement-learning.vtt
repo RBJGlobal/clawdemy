@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:13.910
+How can a program learn to play a video game from just the screen and the score?
+
+4
+00:00:14.660 --> 00:00:17.179
+It tries moves and watches the score.
+
+5
+00:00:17.179 --> 00:00:22.284
+A neural network looks at each screen and predicts which move will pay off,
+
+6
+00:00:22.284 --> 00:00:24.598
+even on screens it has never seen.
+
+7
+00:00:25.348 --> 00:00:28.627
+Today, Track 18: Deep Reinforcement Learning.
+
+8
+00:00:28.627 --> 00:00:33.290
+Neural networks that learn from rewards. There are three phases.
+
+9
+00:00:34.040 --> 00:00:37.144
+Phase one: reinforcement learning foundations.
+
+10
+00:00:37.144 --> 00:00:40.249
+Copy an expert, then learn by trial and error,
+
+11
+00:00:40.249 --> 00:00:43.421
+with one network that acts and one that judges.
+
+12
+00:00:44.171 --> 00:00:46.364
+Phase two: the core algorithms.
+
+13
+00:00:46.364 --> 00:00:51.740
+Tricks that keep training steady, and agents that plan with a learned model.
+
+14
+00:00:52.490 --> 00:00:55.631
+Phase three: reinforcement learning frontiers.
+
+15
+00:00:55.631 --> 00:00:58.293
+Training chatbots on human preferences,
+
+16
+00:00:58.293 --> 00:01:01.639
+learning from past data alone, and open problems.
+
+17
+00:01:02.389 --> 00:01:04.838
+Every lesson can be read or listened to,
+
+18
+00:01:04.838 --> 00:01:07.776
+with questions and flashcards to check yourself.
+
+19
+00:01:08.526 --> 00:01:12.891
+By the end, you know the methods most new research in this field builds on.
+
+20
+00:01:13.641 --> 00:01:18.657
+Start Track 18, Deep Reinforcement Learning. It's free at clawdemy.org.
+

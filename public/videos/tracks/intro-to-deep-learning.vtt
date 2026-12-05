@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.627
+This is Clawdemy: free AI lessons for everyone, in plain language.
+
+2
+00:00:05.627 --> 00:00:08.813
+More than 300 of them, no account needed.
+
+3
+00:00:09.313 --> 00:00:13.957
+How does a computer find the edges in a photo, when all it has is numbers?
+
+4
+00:00:14.707 --> 00:00:17.562
+A small grid of numbers slides across the image.
+
+5
+00:00:17.562 --> 00:00:20.001
+Where dark meets bright, the score jumps.
+
+6
+00:00:20.751 --> 00:00:23.772
+Today, Track 12: Introduction to Deep Learning.
+
+7
+00:00:23.772 --> 00:00:28.785
+A first tour of what networks with many layers can do. There are three phases.
+
+8
+00:00:29.535 --> 00:00:32.219
+Phase one: foundations and sequences.
+
+9
+00:00:32.219 --> 00:00:38.312
+Why deep learning took decades to arrive, and how a network remembers earlier words.
+
+10
+00:00:39.062 --> 00:00:41.402
+Phase two: vision and generation.
+
+11
+00:00:41.402 --> 00:00:44.523
+Layers build from edges up to whole objects,
+
+12
+00:00:44.523 --> 00:00:48.211
+and a network turns random static into new pictures.
+
+13
+00:00:48.961 --> 00:00:51.532
+Phase three: decisions and limits.
+
+14
+00:00:51.532 --> 00:00:57.506
+Learning by trial and reward, and an honest look at where deep learning breaks.
+
+15
+00:00:58.256 --> 00:01:00.810
+Every lesson can be read or listened to,
+
+16
+00:01:00.810 --> 00:01:03.875
+with questions and flashcards to check yourself.
+
+17
+00:01:04.625 --> 00:01:08.453
+By the end, you can ask four questions of almost any AI system,
+
+18
+00:01:08.453 --> 00:01:10.337
+including where it might break.
+
+19
+00:01:11.087 --> 00:01:16.474
+Start Track 12, Introduction to Deep Learning. It's free at clawdemy.org.
+
